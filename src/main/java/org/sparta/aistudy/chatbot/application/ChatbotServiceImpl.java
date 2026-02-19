@@ -16,7 +16,7 @@ public class ChatbotServiceImpl implements ChatbotService {
     }
 
     @Override
-    public Flux<String> chat(String question) {
-        return chatModel.stream(question);
+    public String chat(String question) {
+        return chatModel.call(question);
     }
 }

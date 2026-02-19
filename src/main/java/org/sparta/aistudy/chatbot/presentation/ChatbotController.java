@@ -26,10 +26,10 @@ public class ChatbotController {
 
     @PostMapping(
             consumes = MediaType.APPLICATION_JSON_VALUE,
-            produces = MediaType.APPLICATION_NDJSON_VALUE // New line delimited JSON
+            produces = MediaType.TEXT_PLAIN_VALUE
     )
     @ResponseBody
-    public Flux<String> chat(@RequestBody String question) {
+    public String chat(@RequestBody String question) {
         return service.chat(question);
     }
 

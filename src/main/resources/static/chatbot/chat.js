@@ -20,17 +20,20 @@ document.addEventListener('DOMContentLoaded', () => {
         appendMessage('user', question);
         userInput.value = '';
 
-        // 2. 대기 애니메이션 표시 및 스크롤 이동
+        // 2. 로딩 애니메이션 표시 및 스크롤 이동
         loadingIndicator.classList.remove('hidden');
         scrollToBottom();
 
         try {
-            // 3. 백엔드 API 호출 (Stream 요청)
+            // 3. 백엔드 API 호출
+            // Controller에 RequestMapping 설정이 없다면 '/'로 전송됩니다.
+            // 만약 백엔드 주소가 다르다면 아래 fetch URL을 수정해주세요. (예: '/api/chat')
             const response = await fetch('/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
+                // @RequestBody String question에 매핑하기 위해 JSON.stringify 사용
                 body: JSON.stringify(question)
             });
 
@@ -38,30 +41,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error('네트워크 응답에 문제가 있습니다.');
             }
 
-            // 4. 첫 응답 조각이 도착하기 시작하면 로딩 애니메이션 숨기기
+            // produces = MediaType.TEXT_HTML_VALUE 이므로 text로 받음
+            const answer = await response.text();
+
+            // 4. 로딩 숨김 및 봇 메시지 UI 추가
             loadingIndicator.classList.add('hidden');
-
-            // 5. 봇 메시지가 들어갈 빈 컨테이너 미리 생성
-            const botMessageContent = appendMessage('bot', '');
-
-            // 6. ReadableStream으로 데이터 청크(Chunk) 읽기
-            const reader = response.body.getReader();
-            const decoder = new TextDecoder('utf-8');
-
-            while (true) {
-                const { done, value } = await reader.read();
-
-                if (done) {
-                    break; // 스트림 종료
-                }
-
-                // 바이트 배열을 텍스트로 디코딩 (NDJSON 텍스트 조각)
-                const chunk = decoder.decode(value, { stream: true });
-
-                // 기존 컨테이너에 텍스트를 이어서 출력
-                botMessageContent.textContent += chunk;
-                scrollToBottom();
-            }
+            appendMessage('bot', answer);
 
         } catch (error) {
             console.error('Error:', error);
@@ -70,7 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // appendMessage 함수 수정: 생성된 텍스트 영역(contentDiv)을 반환하여 이후 내용을 추가할 수 있게 함
     function appendMessage(sender, text) {
         const messageDiv = document.createElement('div');
         messageDiv.classList.add('message', sender);
@@ -83,8 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
         chatBox.appendChild(messageDiv);
 
         scrollToBottom();
-
-        return contentDiv; // 스트리밍 업데이트를 위해 요소 반환
     }
 
     // 부드러운 스크롤 적용 함수
