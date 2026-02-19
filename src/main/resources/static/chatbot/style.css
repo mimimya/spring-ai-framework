@@ -1,0 +1,163 @@
+/* 전역 설정 및 하늘색 테마 변수 */
+:root {
+    --primary-blue: #87CEFA; /* Light Sky Blue */
+    --deep-blue: #00BFFF; /* Deep Sky Blue */
+    --bg-blue: #F0F8FF; /* Alice Blue (배경) */
+    --text-color: #333;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    background-color: #e6f2fa;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 450px;
+    height: 80vh;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+/* 채팅 영역 및 부드러운 스크롤 */
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: var(--bg-blue);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    scroll-behavior: smooth; /* 부드러운 스크롤 */
+}
+
+.message {
+    display: flex;
+    max-width: 80%;
+}
+
+.message.user {
+    align-self: flex-end;
+}
+
+.message.bot {
+    align-self: flex-start;
+}
+
+.message-content {
+    padding: 10px 15px;
+    border-radius: 15px;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+.message.user .message-content {
+    background-color: var(--deep-blue);
+    color: white;
+    border-bottom-right-radius: 0;
+}
+
+.message.bot .message-content {
+    background-color: white;
+    color: var(--text-color);
+    border: 1px solid var(--primary-blue);
+    border-bottom-left-radius: 0;
+}
+
+/* 로딩 애니메이션 (기다리는 아이콘) */
+.loading-indicator {
+    background-color: var(--bg-blue);
+    padding: 0 20px 10px 20px;
+    display: flex;
+    gap: 5px;
+}
+
+.loading-indicator.hidden {
+    display: none;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-blue);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+    40% {
+        transform: scale(1);
+    }
+}
+
+/* 입력 영역 */
+.chat-input-area {
+    display: flex;
+    padding: 15px;
+    background-color: white;
+    border-top: 1px solid #eee;
+}
+
+#user-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+    font-size: 1rem;
+    transition: border 0.3s;
+}
+
+#user-input:focus {
+    border-color: var(--primary-blue);
+}
+
+#send-btn {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 0 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#send-btn:hover {
+    background-color: var(--deep-blue);
+}
