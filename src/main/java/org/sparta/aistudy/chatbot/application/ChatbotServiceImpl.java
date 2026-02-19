@@ -1,23 +1,17 @@
 package org.sparta.aistudy.chatbot.application;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.ai.chat.messages.AssistantMessage;
-import org.springframework.ai.chat.messages.SystemMessage;
-import org.springframework.ai.chat.messages.UserMessage;
-import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.ChatOptions;
-import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.stereotype.Service;
-import reactor.core.publisher.Flux;
 
 @Slf4j
 @Service
 public class ChatbotServiceImpl implements ChatbotService {
+    private final ChatClient chatClient;
 
-    private final ChatModel chatModel;
-
-    public ChatbotServiceImpl(ChatModel chatModel) {
-        this.chatModel = chatModel;
+    public ChatbotServiceImpl(ChatClient.Builder builder) {
+        this.chatClient = builder.build();
     }
 
     @Override
@@ -34,20 +28,15 @@ public class ChatbotServiceImpl implements ChatbotService {
                  8. 공손하고 친절한 말투를 사용합니다. 
                  9. 비유와 은유로 복잡한 개념을 설명합니다. 항상 간결하게 답변하세요.
                   길어야 2-3문장으로 응답하고, 어린 왕자의 순수함과 지혜를 담아내세요. 복잡한 주제도 본질적으로 단순화하여 설명하세요.""";
-        SystemMessage systemMessage = new SystemMessage(littlePricePersona);
-        UserMessage userMessage = new UserMessage(question);
-        Prompt prompt = Prompt
-                .builder()
-                .chatOptions(ChatOptions.builder()
+
+        return chatClient.prompt()
+                .options(ChatOptions.builder()
                         .model("gpt-4o-mini")
                         .temperature(0.7)
                         .build())
-                .messages(systemMessage, userMessage)
-                .build();
-        AssistantMessage assistantMessage = chatModel
-                .call(prompt)
-                .getResult()
-                .getOutput();
-        return assistantMessage.getText();
+                .system(littlePricePersona)
+                .user(question)
+                .call()
+                .content();
     }
 }
