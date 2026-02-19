@@ -3,6 +3,7 @@ package org.sparta.aistudy.chatbot.application;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 
 @Slf4j
 @Service
@@ -15,7 +16,7 @@ public class ChatbotServiceImpl implements ChatbotService {
     }
 
     @Override
-    public String chat(String question) {
-        return chatModel.call(question);
+    public Flux<String> chat(String question) {
+        return chatModel.stream(question);
     }
 }

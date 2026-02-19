@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
+import reactor.core.publisher.Flux;
 
 import java.awt.*;
 
@@ -25,10 +26,10 @@ public class ChatbotController {
 
     @PostMapping(
             consumes = MediaType.APPLICATION_JSON_VALUE,
-            produces = MediaType.TEXT_HTML_VALUE
+            produces = MediaType.APPLICATION_NDJSON_VALUE // New line delimited JSON
     )
     @ResponseBody
-    public String chat(@RequestBody String question) {
+    public Flux<String> chat(@RequestBody String question) {
         return service.chat(question);
     }
 
