@@ -5,6 +5,7 @@ import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -37,6 +38,10 @@ public class ChatbotServiceImpl implements ChatbotService {
         UserMessage userMessage = new UserMessage(question);
         Prompt prompt = Prompt
                 .builder()
+                .chatOptions(ChatOptions.builder()
+                        .model("gpt-4o-mini")
+                        .temperature(0.7)
+                        .build())
                 .messages(systemMessage, userMessage)
                 .build();
         AssistantMessage assistantMessage = chatModel
